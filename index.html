@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="description" content="اختبار ذكاء عربي احترافي من 50 سؤال مع ترتيب عالمي وخلفيات ديناميكية">
+<meta name="keywords" content="اختبار ذكاء, IQ test عربي, ذكاء, العاب عقل">
+<meta name="robots" content="index, follow">
+<meta name="google-site-verification" content="tRahjYQ7NZCtVirh6tw7KFYWLoImKTKipPUz1JZzGzM" />
+<title>🧠 اختبار الذكاء العربي المتقدم</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+*{box-sizing:border-box;}
+body{
+    margin:0;
+    font-family:"Cairo",Tahoma;
+    min-height:100vh;
+    transition:background 1s ease;
+    background:linear-gradient(135deg,#0b3a57,#05121b);
+}
+.container{
+    max-width:900px;
+    margin:40px auto;
+    background:rgba(15,30,55,.6);
+    backdrop-filter:blur(12px);
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 0 40px rgba(79,195,255,.25), inset 0 0 25px rgba(255,255,255,.05);
+}
+h1{
+    color:#4fc3ff;
+    text-align:center;
+    text-shadow:0 0 20px rgba(79,195,255,.7);
+}
+.progress{
+    height:12px;
+    background:#1c3557;
+    border-radius:25px;
+    overflow:hidden;
+    margin:30px 0;
+}
+.progress div{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,#4fc3ff,#9be7ff);
+    transition:width .5s ease, background .5s ease;
+    box-shadow:0 0 12px #4fc3ff;
+}
+#quiz{position:relative; min-height:200px;}
+#question{margin-bottom:20px; font-size:22px;}
+.option{
+    background:rgba(27,47,74,.85);
+    padding:16px 18px;
+    margin:12px 0;
+    border-radius:16px;
+    cursor:pointer;
+    transition:.25s;
+    border:1px solid rgba(255,255,255,.05);
+    position:relative;
+    overflow:hidden;
+    font-size:18px;
+}
+.option::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(circle,#fff 10%,transparent 11%);
+    opacity:0;
+}
+.option.correct{background:green;}
+.option.wrong{background:red;}
+.table-animate{width:100%; border-collapse:collapse; text-align:center;}
+.table-animate th, .table-animate td{border:1px solid #4fc3ff; padding:8px;}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🧠 اختبار الذكاء العربي المتقدم</h1>
+<div class="progress"><div id="bar"></div></div>
+<div id="quiz">
+    <div id="question"></div>
+    <div id="options"></div>
+</div>
+<div id="result" style="display:none"></div>
+</div>
+
+<script>
+// ==================== الأسئلة الـ 50 ====================
+const questions=[
+{q:"🔥 كم عدد القواسم للعدد 12؟",o:["4","5","6","7"],a:2,l:3},
+{q:"🔥 ما ناتج: 2³ + 3² ؟",o:["13","15","17","19"],a:2,l:3},
+{q:"🔥 إذا كان x = 3، فما قيمة 2x² ؟",o:["12","15","18","21"],a:2,l:3},
+{q:"🔥 ما الكلمة المختلفة؟",o:["عين","أنف","أذن","يد"],a:3,l:3},
+{q:"🔥 كم زاوية في المثلث؟",o:["2","3","4","5"],a:1,l:3},
+{q:"🔥 أكمل: A C E G ?",o:["H","I","J","K"],a:1,l:3},
+{q:"🔥 أيهم يقبل القسمة على 3؟",o:["14","16","18","20"],a:2,l:3},
+{q:"🔥 0.5 = ؟",o:["1/4","1/2","2/3","3/4"],a:1,l:3},
+
+// صعبة 🌟
+{q:"🌟 ما العدد التالي؟ 1 - 11 - 21 - 1211 - ؟",o:["111221","212111","121121","1112211"],a:0,l:4},
+{q:"🌟 أي رقم لا ينتمي؟ 2 - 3 - 5 - 11 - 17",o:["2","3","11","17"],a:3,l:4},
+{q:"🌟 ما ناتج: (5×5) − (3×4) ؟",o:["7","9","11","13"],a:1,l:4},
+{q:"🌟 كم عدد التباديل لـ 3 عناصر؟",o:["3","4","5","6"],a:3,l:4},
+{q:"🌟 إذا كان مجموع عددين = 20 والفرق = 4، فما العدد الأكبر؟",o:["10","11","12","13"],a:2,l:4},
+{q:"🌟 ما الرقم التالي في النمط: 2,4,8,32,64,؟",o:["128","96","72","100"],a:0,l:4},
+{q:"🌟 أيهم أكبر؟",o:["5","10","15","20"],a:3,l:4},
+{q:"🌟 ما ناتج 3³ + 4² ؟",o:["19","25","31","29"],a:2,l:4},
+{q:"🌟 أكمل: Z X V T ?",o:["R","S","U","Q"],a:0,l:4},
+{q:"🌟 إذا كان 7×7=49، فما ناتج 7×8؟",o:["55","56","57","54"],a:1,l:4},
+
+// صعبة جدًا 🌈
+{q:"🌈 ما العدد التالي في سلسلة: 1,1,2,3,5,8,13,؟",o:["21","20","22","19"],a:0,l:5},
+{q:"🌈 ما ناتج: 2⁴ + 3³ ؟",o:["35","27","29","34"],a:0,l:5},
+{q:"🌈 أي رقم لا ينتمي؟ 2,3,5,9,11",o:["2","3","9","11"],a:2,l:5},
+{q:"🌈 أكمل النمط: 1,4,9,16,25,؟",o:["36","30","35","32"],a:0,l:5},
+{q:"🌈 إذا كان 5x-3=12 فما x؟",o:["3","2","4","5"],a:0,l:5},
+{q:"🌈 ما العدد الناقص: 7,14,28,?,112",o:["56","48","52","60"],a:0,l:5},
+{q:"🌈 أكمل: J F M A M ?",o:["J","J","J","J"],a:0,l:5},
+{q:"🌈 ما الرقم التالي في النمط: 3,6,12,24,?",o:["48","44","50","46"],a:0,l:5},
+{q:"🌈 كم زاوية في مضلع منتظم بخمس أضلاع؟",o:["108","100","110","120"],a:0,l:5},
+{q:"🌈 إذا كان 9×9=81، فما 11×11؟",o:["121","111","122","120"],a:0,l:5},
+
+// باقي الأسئلة حتى 50 (يمكنك إضافة بقية الأسئلة بنفس النمط)
+{q:"🔥 أكمل: 2,4,8,16,?",o:["18","24","32","64"],a:2,l:3},
+{q:"🔥 أيهم أصغر؟ 7,9,12,5",o:["7","9","12","5"],a:3,l:3},
+{q:"🔥 إذا كان y=5، فما 3y+2؟",o:["15","17","18","20"],a:1,l:3},
+{q:"🌟 ما الرقم التالي: 2,6,12,20,?",o:["28","30","32","26"],a:0,l:4},
+{q:"🌟 أيهم أكبر: 15, 20, 25, 18",o:["15","20","25","18"],a:2,l:4},
+{q:"🌟 أكمل النمط: 1,2,4,8,?",o:["12","16","10","18"],a:1,l:4},
+{q:"🌈 أي الرقم التالي لا ينتمي؟ 3,6,9,10,12",o:["3","6","9","10"],a:3,l:5},
+{q:"🌈 كم ضلع في مضلع منتظم 6 أضلاع؟",o:["5","6","7","8"],a:1,l:5},
+{q:"🌈 ما ناتج: 5²+5³",o:["130","150","155","125"],a:3,l:5},
+{q:"🔥 إذا كان a=2, b=3, a*b=?",o:["5","6","7","8"],a:1,l:3},
+{q:"🔥 أكمل: 5,10,15,?",o:["20","25","30","18"],a:2,l:3},
+{q:"🌟 إذا كان مجموع 2 أعداد=18، فما العدد الأصغر؟",o:["7","8","9","10"],a:2,l:4},
+{q:"🌟 ما ناتج 4²+3²؟",o:["25","16","15","20"],a:0,l:4},
+{q:"🌈 أكمل: 2,4,8,16,?",o:["24","32","64","48"],a:2,l:5},
+{q:"🌈 أي الرقم لا ينتمي: 5,10,15,17",o:["5","10","15","17"],a:3,l:5},
+{q:"🔥 أكمل النمط: 1,3,6,10,?",o:["12","15","18","16"],a:1,l:3},
+{q:"🔥 أيهم أصغر: 8,6,10,12",o:["8","6","10","12"],a:1,l:3},
+{q:"🌟 إذا كان x+2=5، فما x؟",o:["2","3","4","5"],a:1,l:4},
+{q:"🌟 ما الرقم التالي: 1,4,9,16,?",o:["20","25","30","36"],a:3,l:4},
+{q:"🌈 ما العدد التالي: 0,1,1,2,3,5,?",o:["8","7","9","10"],a:0,l:5},
+{q:"🌈 أكمل النمط: 1,8,27,64,?",o:["100","125","150","64"],a:1,l:5}
+];
+
+// ==================== المتغيرات والدوال ====================
+let i=0, score=0;
+const maxScore = questions.reduce((s,q)=>s+q.l,0);
+const qEl=document.getElementById("question");
+const oEl=document.getElementById("options");
+const bar=document.getElementById("bar");
+const container=document.querySelector("body");
+const res=document.getElementById("result");
+
+// AudioContext واحد فقط
+const audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+function beep(freq=440,duration=150){
+    const o=audioCtx.createOscillator();
+    const g=audioCtx.createGain();
+    o.connect(g); g.connect(audioCtx.destination);
+    o.frequency.value=freq;
+    o.start(); o.stop(audioCtx.currentTime+duration/1000);
+}
+
+function setBackground(level){
+    switch(level){
+        case 1: container.style.background="linear-gradient(135deg,#0b3a57,#05121b)"; break;
+        case 2: container.style.background="linear-gradient(135deg,#0b573a,#051b12)"; break;
+        case 3: container.style.background="linear-gradient(135deg,#574b0b,#1b1205)"; break;
+        case 4: container.style.background="linear-gradient(135deg,#570b0b,#1b0505)"; break;
+        case 5: container.style.background="linear-gradient(135deg,#4b0b57,#12051b)"; break;
+    }
+}
+
+function show(){
+    setBackground(questions[i].l);
+    bar.style.width = ((i+1)/questions.length*100)+"%";
+    qEl.textContent=questions[i].q;
+    oEl.innerHTML="";
+    questions[i].o.forEach((x,j)=>{
+        const d=document.createElement("div");
+        d.className="option";
+        d.textContent=x;
+        if(questions[i].l>=3) d.classList.add("hard");
+        d.onclick=()=>check(j,d);
+        oEl.appendChild(d);
+    });
+}
+
+function check(j,el){
+    const correct=j===questions[i].a;
+    el.classList.add(correct?"correct":"wrong");
+    beep(correct?880:220,150);
+    if(correct) score+=questions[i].l;
+    setTimeout(()=>{
+        i++;
+        if(i<questions.length) show();
+        else finish();
+    },700);
+}
+
+function finish(){
+    document.getElementById("quiz").style.display="none";
+    const percent=Math.round((score/maxScore)*100);
+    let name=prompt("اكتب اسمك للترتيب العالمي:");
+    if(name===null||name.trim()==="") name="لاسم مجهول";
+    let rank="";
+    if(percent<50) rank="ضعيف";
+    else if(percent<70) rank="متوسط";
+    else if(percent<90) rank="جيد";
+    else rank="عبقري";
+
+    let board=JSON.parse(localStorage.getItem("iqBoard")||"[]");
+    board.push({name,percent,rank});
+    board.sort((a,b)=>b.percent-a.percent);
+    board=board.slice(0,10);
+    localStorage.setItem("iqBoard",JSON.stringify(board));
+
+    const rows=board.map((x,i)=>`
+        <tr>
+            <td>${i+1}</td>
+            <td>${x.name}</td>
+            <td>${x.percent}% (${x.rank})</td>
+        </tr>`).join("");
+
+    res.style.display="block";
+    res.innerHTML=`
+        <h2>🎉 نتيجتك النهائية</h2>
+        <p style="font-size:22px">
+            نسبة ذكائك: <b style="color:#4fc3ff">${percent}%</b> (${rank})
+        </p>
+        <h3>🌍 الترتيب العالمي</h3>
+        <table class="table-animate">
+            <tr><th>#</th><th>الاسم</th><th>النتيجة</th></tr>
+            ${rows}
+        </table>
+        <button onclick="location.reload()">إعادة الاختبار</button>
+    `;
+}
+
+show();
+</script>
+</body>
+</html>
+
+
+
